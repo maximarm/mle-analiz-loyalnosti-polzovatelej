@@ -21,7 +21,7 @@ ENV_PATH = BASE_DIR / ".env"
 load_dotenv(dotenv_path=ENV_PATH)
 
 DB_USER = os.getenv("DB_USER")
-DB_PASSWORD = os.getenv("DB_PWD")
+DB_PWD = os.getenv("DB_PWD")
 DB_HOST = os.getenv("DB_HOST")
 DB_PORT = os.getenv("DB_PORT")
 DB_NAME = os.getenv("DB_NAME")
@@ -45,7 +45,7 @@ def get_db_engine() -> create_engine:
         )
 
     connection_string = (
-        f"postgresql://{DB_USER}:{DB_PWD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+        f"postgresql+psycopg2://{DB_USER}:{DB_PWD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
     )
     return create_engine(connection_string)
 
